@@ -1,34 +1,34 @@
 use std::io;
 
+#[path = "bin/perhitungan.rs"]
+mod perhitungan;
+
+#[path = "bin/perulangan.rs"]
+mod perulangan;
+
 fn main() {
-    println!("== Program Aritmatika Sederhana");
+    loop {
+        println!("\n=================================");
+        println!("  Menu Utama Belajar RUST");
+        println!("====================================");
+        println!("1. Program Perhitungan");
+        println!("2. Program Perulangan");
+        println!("0. Keluar");
 
-    // 1. Membaca inputan pertama
-    println!("Masukkan angka pertama :");
-    let mut input1 = String::new();
-    io::stdin()
-        .read_line(&mut input1)
-        .expect("gagal membaca input pertama");
-    // 2. Membaca Inputan kedua
-    println!("Masukkan angka kedua :");
-    let mut input2: String = String::new();
-    io::stdin()
-        .read_line(&mut input2)
-        .expect("Gagal input angka kedua");
-    // 3. Mengubah text (string) mejadi angka bulat (i32)
-    let angka1: i32 = input1
-        .trim()
-        .parse()
-        .expect("Harapa Masukkan angka yang valid");
-    let angka2: i32 = input2
-        .trim()
-        .parse()
-        .expect("Harap masukkan angka yang valid");
-    // 4. Menjumlahkan dan menampilkan hasil
-    let hasil = tambah(angka1, angka2);
-    println!("Hasil {} + {} = {}", angka1, angka2, hasil)
-}
+        let mut input = String::new();
+        println!("Pilih menu (0, 1, atau 2) :");
+        io::stdin()
+            .read_line(&mut input)
+            .expect("Gagal membaca input");
 
-fn tambah(a: i32, b: i32) -> i32 {
-    a + b
+        match input.trim() {
+            "1" => perhitungan::jalankan(),
+            "2" => perulangan::jalankan(),
+            "0" => {
+                println!("Terima kasih! Program selesai.");
+                break;
+            }
+            _ => println!("Pilihan tidak tersedia! Silahkan pilih 0, 1, atau 2"),
+        }
+    }
 }
